@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -9,6 +10,7 @@ from dotenv import load_dotenv
 from langchain_core.runnables import RunnableLambda
 from langchain_core.tracers.langchain import wait_for_all_tracers
 from langsmith import Client, trace
+from langsmith.utils import LangSmithNotFoundError
 
 from vox.extraction import make_extractor
 from vox.models import CallRequest
@@ -40,7 +42,7 @@ for name, extractor in (
         with trace(
             name,
             run_type="chain",
-            id=run_id,
+            run_id=run_id,
             client=client,
             project_name=os.getenv("LANGSMITH_PROJECT", "vox-orchestrate"),
             inputs={"scenario": name},
@@ -64,8 +66,21 @@ for name, extractor in (
         db.engine.dispose()
     wait_for_all_tracers()
     client.flush()
+    for attempt in range(5):
+        try:
+            saved_run = client.read_run(run_id)
+            break
+        except LangSmithNotFoundError:
+            if attempt == 4:
+                raise
+            time.sleep(1)
+    expected_status = "human_review" if name.startswith("failed") else "confirmed"
+    if (saved_run.outputs or {}).get("status") != expected_status:
+        raise RuntimeError(f"Unexpected persisted outcome for {name}")
+    if bool(saved_run.error) != name.startswith("failed"):
+        raise RuntimeError(f"Unexpected persisted error status for {name}")
     links[name] = client.get_run_url(
-        run=client.read_run(run_id),
+        run=saved_run,
         project_name=os.getenv("LANGSMITH_PROJECT", "vox-orchestrate"),
     )
 Path("artifacts").mkdir(exist_ok=True)

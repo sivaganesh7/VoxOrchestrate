@@ -101,7 +101,11 @@ OPENAI_MODEL=gpt-4.1-mini
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=your-key
 LANGSMITH_PROJECT=vox-orchestrate
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
 ```
+
+Match the endpoint to the account's region. If you sign in at `aws.smith.langchain.com`,
+use `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com`; a mismatched region returns 403.
 
 Restart the app. `ChatPromptTemplate` and `ChatOpenAI.with_structured_output(Details)` perform
 real Hindi/English extraction. Provider requests have a timeout and one retry. Errors route to
@@ -117,8 +121,8 @@ python scripts/trace_runs.py
 This requires a LangSmith key, but not an OpenAI key. It traces a deterministic successful graph
 and a controlled provider timeout with a safe human handoff. Actual run links are written to
 `artifacts/trace-links.json`. Open the runs and enable reviewer sharing in LangSmith.
-No trace links are fabricated or pre-populated. LLM outputs and external credentials were not
-validated in the credential-free local test run.
+No trace links are fabricated or pre-populated. Successful and controlled-failure trace uploads
+have been verified against LangSmith AWS US. Real LLM outputs still need separate verification.
 
 ## Assignment cases
 

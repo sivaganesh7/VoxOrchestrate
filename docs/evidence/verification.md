@@ -10,7 +10,13 @@ Verified locally on Windows with Python 3.14:
 - Live HTTP smoke checks: `/health`, `/api/snapshot` and `/` returned 200.
 - Seed state verified: 14 total visits, 10 scheduled, three technicians, four waiting-list entries.
 
-Not locally verified: browser rendering (browser automation host unavailable), Docker build,
-PostgreSQL/MongoDB runtime integration, paid model calls, or live LangSmith trace upload.
-CI is configured to exercise real database services. Trace generation requires the user's key.
-No demo video or shared trace URLs are represented as completed.
+Subsequent verification:
+
+- The desktop dashboard was visually inspected through Brave.
+- GitHub Actions passed, including real PostgreSQL/MongoDB integration.
+- LangSmith AWS US accepted both traces. Reading them back confirmed a successful booking
+  and an intentional provider-error trace with a human-review outcome. Account-access links
+  are saved in ignored `artifacts/trace-links.json`; reviewer sharing remains to be enabled.
+
+Not verified: Docker image build or paid model calls. No demo video or publicly shared trace
+URLs are represented as completed. API keys remain in the ignored local `.env` file.
