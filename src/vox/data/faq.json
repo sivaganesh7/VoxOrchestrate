@@ -1,0 +1,7 @@
+[
+  {"id":"visit-fee","question":"What is the inspection or visit fee?","keywords":["inspection fee","visit fee","diagnostic fee","जांच शुल्क"],"answer":"The mock inspection fee is INR 299. Repairs and parts require a technician's diagnosis and a separate quote."},
+  {"id":"hours","question":"What are your service hours?","keywords":["service hours","opening hours","working hours","समय"],"answer":"Mock service visits run from 09:00 to 18:00, with a lunch break from 13:00 to 14:00."},
+  {"id":"payment","question":"How can I pay?","keywords":["payment","pay","upi","भुगतान"],"answer":"For this mock service, payment is accepted by UPI or card after the visit."},
+  {"id":"preparation","question":"How do I prepare for the visit?","keywords":["prepare","preparation","ready","तैयारी"],"answer":"Have an adult present and keep the appliance accessible. For an unsafe appliance, stop using it and request human assistance."},
+  {"id":"cancellation","question":"Is there a cancellation fee?","keywords":["cancellation fee","cancel fee","रद्द शुल्क"],"answer":"There is no cancellation fee in this mock price list."}
+]
