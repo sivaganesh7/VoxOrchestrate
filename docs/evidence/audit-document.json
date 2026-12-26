@@ -1,0 +1,35 @@
+{
+  "visit_id": "V010",
+  "timestamp": "2026-12-26T15:31:40.653062+00:00",
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "text": "Burning smell from the appliance",
+      "key": "1",
+      "question": ""
+    },
+    {
+      "role": "agent",
+      "text": "Stop using the appliance. This needs urgent human review."
+    }
+  ],
+  "extracted_json": null,
+  "decision": {
+    "visit_id": "V010",
+    "event_id": "evaluation-06",
+    "status": "human_review",
+    "reason": "Urgent appliance safety concern.",
+    "message": "Stop using the appliance. This needs urgent human review.",
+    "details": null,
+    "faq": null,
+    "route": [
+      "calling",
+      "human_handoff"
+    ]
+  },
+  "human_handoff": true
+}

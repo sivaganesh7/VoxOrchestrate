@@ -1,10 +1,188 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoxOrchestrate · Operations</title><link rel="stylesheet" href="/static/styles.css"><script src="/static/app.js" defer></script></head>
-<body><aside><a class="brand" href="/">◉ <span>Vox<span class="light">Orchestrate</span></span></a><div class="workspace">REPAIR OPERATIONS</div><nav><a href="#overview" class="active">▦ &nbsp; Operations overview</a><a href="#simulator">◉ &nbsp; Call simulator</a><a href="#schedule">▤ &nbsp; Technician schedule</a><a href="#reviews">⚑ &nbsp; Human review</a><a href="/docs" target="_blank" rel="noopener">↗ &nbsp; API reference</a></nav><div class="aside-bottom"><span class="dot"></span> Mock data only<p>No real calls. No real customers.</p><button id="token-button" class="quiet">Set API token</button></div></aside>
-<main id="overview"><header><div><span class="eyebrow">WORKSPACE / OPERATIONS</span><h1>Every visit. Accounted for.</h1><p>Confirm the plan, collect the details, keep your team moving.</p></div><div class="health" id="health">Connecting…</div></header>
-<div class="notice"><span>◈</span><div><strong>Built for the conversation. Designed for the exception.</strong><p>Three agents coordinate confirmations, bilingual details and technician availability. You handle the cases that need a human.</p></div><span class="pill">TEXT SIMULATION</span></div>
-<section class="metrics" aria-label="Operational metrics"><article><span>Scheduled visits</span><strong id="m-scheduled">—</strong><small id="service-date">Tomorrow's field plan</small></article><article><span>Confirmed</span><strong id="m-confirmed">—</strong><small>Ready for a technician</small></article><article><span>Needs a human</span><strong id="m-review">—</strong><small>Clarity before commitment</small></article><article><span>Waiting list</span><strong id="m-waiting">—</strong><small>Ready for a freed slot</small></article></section>
-<div class="workbench"><section class="panel" id="simulator"><div class="panel-heading"><div><span class="eyebrow">01 / CONVERSATION LAB</span><h2>Simulate a customer call</h2></div><span class="pill green">EN + हिन्दी</span></div><form id="call-form"><label for="visit">Customer / visit</label><select id="visit" required></select><label for="scenario">Try an assignment scenario</label><select id="scenario"><option value="custom">Custom conversation</option><option value="confirm">Confirm with complete details</option><option value="hindi">Confirm in Hindi</option><option value="invalid">1. Presses 7</option><option value="noanswer">2. Does not answer</option><option value="cancel">3. Actually, I will not be home</option><option value="vague">4. Sometime after lunch, maybe</option><option value="full">5. Requests a full slot</option><option value="urgent">6. Burning smell</option><option value="unknown">7. Unknown repair cost</option><option value="optout">8. Do not call again</option></select><label for="key">Keypad response</label><select id="key"><option value="1">1 · Confirm</option><option value="2">2 · Cancel</option><option value="3">3 · Reschedule</option><option value="7">7 · Invalid key</option><option value="">No answer</option></select><label for="reply">Customer reply</label><textarea id="reply" rows="3" placeholder="Problem: refrigerator not cooling; landmark: City Library; morning"></textarea><label for="question">FAQ question <span class="muted">(optional)</span></label><input id="question" placeholder="What is the inspection fee?"><button class="primary" id="run" type="submit">Run agent workflow <span>→</span></button></form><p class="hint">Demo extraction supports labeled details and common Hindi/English phrases. LLM mode supports broader free text.</p></section>
-<section class="panel result-panel"><div class="panel-heading"><div><span class="eyebrow">02 / AGENT ACTIVITY</span><h2>A decision you can explain</h2></div><span id="result-status" class="pill">READY</span></div><div class="flow"><span id="node-calling">Calling</span><b>→</b><span id="node-detail">Detail</span><b>→</b><span id="node-decision">Decision</span></div><div id="result" aria-live="polite"><div class="empty"><div class="empty-icon">◌</div><h3>Your next conversation starts here.</h3><p>Choose a customer and run a scenario.<br>Follow the route, review the reason, inspect the JSON.</p></div></div></section></div>
-<section class="panel" id="schedule"><div class="panel-heading"><div><span class="eyebrow">03 / FIELD PLAN</span><h2>Technician schedule</h2></div><span class="muted">One technician. One visit per slot.</span></div><div class="table-wrap"><table><thead><tr><th>Technician</th><th>09:00–11:00</th><th>11:00–13:00</th><th>14:00–16:00</th><th>16:00–18:00</th></tr></thead><tbody id="schedule-body"></tbody></table></div></section>
-<section class="panel" id="reviews"><div class="panel-heading"><div><span class="eyebrow">04 / HUMAN IN THE LOOP</span><h2>Review queue</h2></div><span id="audit-state" class="muted"></span></div><div id="review-list"></div></section><footer>VoxOrchestrate <span>LangGraph · LangChain · Transactional scheduling</span></footer></main><div id="toast" role="alert" hidden></div></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VoxOrchestrate · Operations</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="/"
+        >◉ <span>Vox<span class="light">Orchestrate</span></span></a
+      >
+      <div class="workspace">REPAIR OPERATIONS</div>
+      <nav>
+        <a href="#overview" class="active">▦ &nbsp; Operations overview</a
+        ><a href="#simulator">◉ &nbsp; Call simulator</a
+        ><a href="#schedule">▤ &nbsp; Technician schedule</a
+        ><a href="#reviews">⚑ &nbsp; Human review</a
+        ><a href="/docs" target="_blank" rel="noopener"
+          >↗ &nbsp; API reference</a
+        >
+      </nav>
+      <div class="aside-bottom">
+        <span class="dot"></span> Mock data only
+        <p>No real calls. No real customers.</p>
+        <button id="token-button" class="quiet">Set API token</button>
+      </div>
+    </aside>
+    <main id="overview">
+      <header>
+        <div>
+          <span class="eyebrow">WORKSPACE / OPERATIONS</span>
+          <h1>Every visit. Accounted for.</h1>
+          <p>Confirm the plan, collect the details, keep your team moving.</p>
+        </div>
+        <div class="health" id="health">Connecting…</div>
+      </header>
+      <div class="notice">
+        <span>◈</span>
+        <div>
+          <strong
+            >Built for the conversation. Designed for the exception.</strong
+          >
+          <p>
+            Three agents coordinate confirmations, bilingual details and
+            technician availability. You handle the cases that need a human.
+          </p>
+        </div>
+        <span class="pill">TEXT SIMULATION</span>
+      </div>
+      <section class="metrics" aria-label="Operational metrics">
+        <article>
+          <span>Scheduled visits</span><strong id="m-scheduled">—</strong
+          ><small id="service-date">Tomorrow's field plan</small>
+        </article>
+        <article>
+          <span>Confirmed</span><strong id="m-confirmed">—</strong
+          ><small>Ready for a technician</small>
+        </article>
+        <article>
+          <span>Needs a human</span><strong id="m-review">—</strong
+          ><small>Clarity before commitment</small>
+        </article>
+        <article>
+          <span>Waiting list</span><strong id="m-waiting">—</strong
+          ><small>Ready for a freed slot</small>
+        </article>
+      </section>
+      <div class="workbench">
+        <section class="panel" id="simulator">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">01 / CONVERSATION LAB</span>
+              <h2>Simulate a customer call</h2>
+            </div>
+            <span class="pill green">EN + हिन्दी</span>
+          </div>
+          <form id="call-form">
+            <label for="visit">Customer / visit</label
+            ><select id="visit" required></select
+            ><label for="scenario">Try an assignment scenario</label
+            ><select id="scenario">
+              <option value="custom">Custom conversation</option>
+              <option value="confirm">Confirm with complete details</option>
+              <option value="hindi">Confirm in Hindi</option>
+              <option value="invalid">1. Presses 7</option>
+              <option value="noanswer">2. Does not answer</option>
+              <option value="cancel">3. Actually, I will not be home</option>
+              <option value="vague">4. Sometime after lunch, maybe</option>
+              <option value="full">5. Requests a full slot</option>
+              <option value="urgent">6. Burning smell</option>
+              <option value="unknown">7. Unknown repair cost</option>
+              <option value="optout">8. Do not call again</option></select
+            ><label for="key">Keypad response</label
+            ><select id="key">
+              <option value="1">1 · Confirm</option>
+              <option value="2">2 · Cancel</option>
+              <option value="3">3 · Reschedule</option>
+              <option value="7">7 · Invalid key</option>
+              <option value="">No answer</option></select
+            ><label for="reply">Customer reply</label
+            ><textarea
+              id="reply"
+              rows="3"
+              placeholder="Problem: refrigerator not cooling; landmark: City Library; morning"
+            ></textarea
+            ><label for="question"
+              >FAQ question <span class="muted">(optional)</span></label
+            ><input
+              id="question"
+              placeholder="What is the inspection fee?"
+            /><button class="primary" id="run" type="submit">
+              Run agent workflow <span>→</span>
+            </button>
+          </form>
+          <p class="hint">
+            Demo extraction supports labeled details and common Hindi/English
+            phrases. LLM mode supports broader free text.
+          </p>
+        </section>
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">02 / AGENT ACTIVITY</span>
+              <h2>A decision you can explain</h2>
+            </div>
+            <span id="result-status" class="pill">READY</span>
+          </div>
+          <div class="flow">
+            <span id="node-calling">Calling</span><b>→</b
+            ><span id="node-detail">Detail</span><b>→</b
+            ><span id="node-decision">Decision</span>
+          </div>
+          <div id="result" aria-live="polite">
+            <div class="empty">
+              <div class="empty-icon">◌</div>
+              <h3>Your next conversation starts here.</h3>
+              <p>
+                Choose a customer and run a scenario.<br />Follow the route,
+                review the reason, inspect the JSON.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="panel" id="schedule">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">03 / FIELD PLAN</span>
+            <h2>Technician schedule</h2>
+          </div>
+          <span class="muted">One technician. One visit per slot.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Technician</th>
+                <th>09:00–11:00</th>
+                <th>11:00–13:00</th>
+                <th>14:00–16:00</th>
+                <th>16:00–18:00</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel" id="reviews">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">04 / HUMAN IN THE LOOP</span>
+            <h2>Review queue</h2>
+          </div>
+          <span id="audit-state" class="muted"></span>
+        </div>
+        <div id="review-list"></div>
+      </section>
+      <footer>
+        VoxOrchestrate
+        <span>LangGraph · LangChain · Transactional scheduling</span>
+      </footer>
+    </main>
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>

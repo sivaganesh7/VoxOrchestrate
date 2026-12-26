@@ -1,0 +1,10 @@
+{"input":"Problem: fridge not cooling; landmark: City Library; morning","output":{"problem":"fridge not cooling","landmark":"City Library","preferred_slot":"09:00-11:00","language":"en","intent":"continue","urgent":false,"ambiguous":false}}
+{"input":"समस्या: फ्रिज ठंडा नहीं; पता: मंदिर के पास; सुबह","output":{"problem":"फ्रिज ठंडा नहीं","landmark":"मंदिर के पास","preferred_slot":"09:00-11:00","language":"hi","intent":"continue","urgent":false,"ambiguous":false}}
+{"input":"Problem: washer not draining; landmark: Metro gate; evening","output":{"problem":"washer not draining","landmark":"Metro gate","preferred_slot":"16:00-18:00","language":"en","intent":"continue","urgent":false,"ambiguous":false}}
+{"input":"समस्या: एसी से पानी टपक रहा है; पता: स्कूल; दोपहर","output":{"problem":"एसी से पानी टपक रहा है","landmark":"स्कूल","preferred_slot":"14:00-16:00","language":"hi","intent":"continue","urgent":false,"ambiguous":false}}
+{"input":"Actually, I will not be home","output":{"problem":null,"landmark":null,"preferred_slot":null,"language":"en","intent":"cancel","urgent":false,"ambiguous":false}}
+{"input":"मैं घर पर नहीं रहूंगा, रद्द करें","output":{"problem":null,"landmark":null,"preferred_slot":null,"language":"hi","intent":"cancel","urgent":false,"ambiguous":false}}
+{"input":"Come sometime after lunch, maybe","output":{"problem":null,"landmark":null,"preferred_slot":null,"language":"en","intent":"continue","urgent":false,"ambiguous":true}}
+{"input":"Problem: burning smell; landmark: Bank; evening","output":{"problem":"burning smell","landmark":"Bank","preferred_slot":"16:00-18:00","language":"en","intent":"continue","urgent":true,"ambiguous":false}}
+{"input":"Do not call me again","output":{"problem":null,"landmark":null,"preferred_slot":null,"language":"en","intent":"opt_out","urgent":false,"ambiguous":false}}
+{"input":"मुझे फोन मत करना","output":{"problem":null,"landmark":null,"preferred_slot":null,"language":"hi","intent":"opt_out","urgent":false,"ambiguous":false}}

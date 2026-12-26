@@ -1,0 +1,173 @@
+[
+  {
+    "case": 1,
+    "name": "Invalid key",
+    "expected": "invalid_key",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-01",
+      "status": "invalid_key",
+      "reason": "Invalid key; no booking changes.",
+      "message": "Please press 1, 2 or 3.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling"
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "name": "No answer",
+    "expected": "no_answer",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-02",
+      "status": "no_answer",
+      "reason": "No answer; preserve the reservation pending follow-up.",
+      "message": "No answer recorded.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling"
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "name": "Changed mind",
+    "expected": "cancelled",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-03",
+      "status": "cancelled",
+      "reason": "Customer cancelled the visit.",
+      "message": "Your visit is cancelled.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling"
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "name": "Vague time",
+    "expected": "human_review",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-04",
+      "status": "human_review",
+      "reason": "Missing or ambiguous repair details; clarification required.",
+      "message": "This case needs a human. Your existing reservation is held for review.",
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "intent": "continue",
+        "urgent": false,
+        "ambiguous": true
+      },
+      "faq": null,
+      "route": [
+        "calling",
+        "detail",
+        "human_handoff"
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "name": "Full slot",
+    "expected": "human_review",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-05",
+      "status": "human_review",
+      "reason": "Requested slot is full; original reservation retained.",
+      "message": "This case needs a human. Your existing reservation is held for review.",
+      "details": {
+        "problem": "refrigerator not cooling",
+        "landmark": "City Library",
+        "preferred_slot": "09:00-11:00",
+        "language": "en",
+        "intent": "continue",
+        "urgent": false,
+        "ambiguous": false
+      },
+      "faq": null,
+      "route": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "name": "Safety concern",
+    "expected": "human_review",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-06",
+      "status": "human_review",
+      "reason": "Urgent appliance safety concern.",
+      "message": "Stop using the appliance. This needs urgent human review.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling",
+        "human_handoff"
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "name": "Unknown price",
+    "expected": "human_review",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-07",
+      "status": "human_review",
+      "reason": "Question is outside the approved FAQ.",
+      "message": "This case needs a human. Your existing reservation is held for review.",
+      "details": null,
+      "faq": {
+        "answer": "I don't have that answer in the FAQ. A human will follow up.",
+        "source_id": null,
+        "handoff": true
+      },
+      "route": [
+        "calling",
+        "human_handoff"
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "name": "Opt out",
+    "expected": "opted_out",
+    "passed": true,
+    "actual": {
+      "visit_id": "V010",
+      "event_id": "evaluation-08",
+      "status": "opted_out",
+      "reason": "Customer withdrew call consent.",
+      "message": "We will not call again. Your booking is held for manual review.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling"
+      ]
+    }
+  }
+]
