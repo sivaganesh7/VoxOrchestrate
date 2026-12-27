@@ -1,6 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 :root {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   color: #172b33;
   background: #f4f6f5;
   font-synthesis: none;
@@ -515,5 +514,218 @@ footer {
   }
   footer span {
     display: none;
+  }
+}
+/* Readable controls and operational evidence at laptop and mobile sizes. */
+body {
+  font-size: 15px;
+}
+main {
+  max-width: 1600px;
+}
+label,
+select,
+input,
+textarea,
+button,
+.reason,
+.message,
+.notice p,
+header p {
+  font-size: 14px;
+}
+.hint,
+.muted,
+.metrics small,
+.booking small,
+th,
+.aside-bottom p,
+footer {
+  font-size: 12px;
+  color: #52685d;
+}
+.eyebrow,
+.pill {
+  font-size: 11px;
+}
+.metrics span,
+.booking strong,
+.review-card strong,
+.review-card p,
+.review-card button {
+  font-size: 14px;
+}
+nav a {
+  font-size: 14px;
+}
+.aside-bottom p {
+  color: #bdd4ca;
+}
+button,
+select {
+  min-height: 42px;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #087b67;
+  outline-offset: 3px;
+}
+.toolbar,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.call-script {
+  background: #eef5f1;
+  padding: 14px 16px;
+  border-radius: 7px;
+  border-left: 3px solid var(--teal);
+  font-size: 14px;
+}
+.call-script p {
+  margin: 6px 0 0;
+}
+.flow {
+  font-size: 13px;
+}
+.empty {
+  padding: 35px 15px;
+}
+.empty p {
+  font-size: 14px;
+  color: #52685d;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  font-size: 14px;
+  padding: 16px;
+  background: #f6f8f5;
+  border-radius: 7px;
+}
+.detail-grid dt {
+  color: #52685d;
+}
+.detail-grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14px;
+}
+.result-json {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.status-confirmed {
+  background: #e0f2e8;
+  color: #076b51;
+}
+.status-human_review,
+.status-opted_out {
+  background: #fff2d8;
+  color: #805111;
+}
+.booking.human_review,
+.booking.opted_out {
+  border-left-color: #ba7a22;
+  background: #fff8e9;
+}
+.waiting-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.waiting-card {
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 8px;
+}
+.waiting-card p {
+  margin: 8px 0 12px;
+}
+.activity-row {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.activity-row summary > * {
+  margin-right: 14px;
+}
+.activity-row summary .muted {
+  display: inline-block;
+  margin-top: 6px;
+}
+.transcript-line {
+  font-size: 14px;
+  padding: 12px;
+  background: #f6f8f5;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  width: min(560px, 92vw);
+  color: #172b33;
+}
+dialog::backdrop {
+  background: #102c2c99;
+}
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+#review-save {
+  background: var(--teal);
+  color: white;
+}
+#review-error {
+  color: #983b24;
+  font-size: 14px;
+}
+#toast {
+  background: #193c35;
+}
+@media (max-width: 700px) {
+  nav {
+    display: flex;
+    overflow-x: auto;
+    margin-top: 16px;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  .aside-bottom {
+    display: block;
+    padding: 12px 0 0;
+  }
+  .aside-bottom p,
+  .aside-bottom .dot {
+    display: none;
+  }
+  .toolbar {
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .toolbar .health {
+    margin: 0;
+  }
+  .waiting-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel-heading {
+    flex-wrap: wrap;
+  }
+  .flow {
+    gap: 8px;
+  }
+  .flow span {
+    padding: 10px;
   }
 }

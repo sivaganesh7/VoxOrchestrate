@@ -18,6 +18,7 @@
         ><a href="#simulator">◉ &nbsp; Call simulator</a
         ><a href="#schedule">▤ &nbsp; Technician schedule</a
         ><a href="#reviews">⚑ &nbsp; Human review</a
+        ><a href="#waiting">Waiting list</a><a href="#activity">Activity log</a
         ><a href="/docs" target="_blank" rel="noopener"
           >↗ &nbsp; API reference</a
         >
@@ -35,7 +36,10 @@
           <h1>Every visit. Accounted for.</h1>
           <p>Confirm the plan, collect the details, keep your team moving.</p>
         </div>
-        <div class="health" id="health">Connecting…</div>
+        <div class="toolbar">
+          <button id="refresh-button">Refresh</button>
+          <div class="health" id="health">Connecting…</div>
+        </div>
       </header>
       <div class="notice">
         <span>◈</span>
@@ -78,6 +82,13 @@
             <span class="pill green">EN + हिन्दी</span>
           </div>
           <form id="call-form">
+            <div class="call-script">
+              <strong>Calling agent</strong>
+              <p>
+                Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to
+                reschedule.
+              </p>
+            </div>
             <label for="visit">Customer / visit</label
             ><select id="visit" required></select
             ><label for="scenario">Try an assignment scenario</label
@@ -100,7 +111,8 @@
               <option value="3">3 · Reschedule</option>
               <option value="7">7 · Invalid key</option>
               <option value="">No answer</option></select
-            ><label for="reply">Customer reply</label
+            ><label for="reply"
+              >Problem, address landmark and preferred time</label
             ><textarea
               id="reply"
               rows="3"
@@ -151,7 +163,7 @@
             <span class="eyebrow">03 / FIELD PLAN</span>
             <h2>Technician schedule</h2>
           </div>
-          <span class="muted">One technician. One visit per slot.</span>
+          <button id="export-button">Download schedule CSV</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -178,11 +190,63 @@
         </div>
         <div id="review-list"></div>
       </section>
+      <section class="panel" id="waiting">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">05 / NEXT IN LINE</span>
+            <h2>Waiting list</h2>
+          </div>
+          <span class="muted">Earliest eligible customer first</span>
+        </div>
+        <p class="reason">
+          Freed slots go to customers with matching availability, appliance
+          skills and advance consent.
+        </p>
+        <div id="waiting-list" class="waiting-grid"></div>
+      </section>
+      <section class="panel" id="activity">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">06 / SAVED EVIDENCE</span>
+            <h2>Activity log</h2>
+          </div>
+          <button id="retry-audit">Retry audit delivery</button>
+        </div>
+        <p id="storage-status" class="reason"></p>
+        <label for="activity-search"
+          >Find a customer, visit, decision or review note</label
+        >
+        <input
+          id="activity-search"
+          type="search"
+          placeholder="Search saved activity…"
+        />
+        <div id="activity-list"></div>
+      </section>
       <footer>
         VoxOrchestrate
         <span>LangGraph · LangChain · Transactional scheduling</span>
       </footer>
     </main>
+    <dialog id="review-dialog" aria-labelledby="review-title">
+      <form id="review-form">
+        <h2 id="review-title">Review visit</h2>
+        <p id="review-context" class="reason"></p>
+        <label for="review-note">Decision note</label
+        ><textarea
+          id="review-note"
+          rows="4"
+          minlength="5"
+          maxlength="1000"
+          required
+        ></textarea>
+        <p id="review-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="review-close">Go back</button
+          ><button type="submit" id="review-save">Save decision</button>
+        </div>
+      </form>
+    </dialog>
     <div id="toast" role="alert" hidden></div>
   </body>
 </html>
