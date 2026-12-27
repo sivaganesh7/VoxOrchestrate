@@ -28,6 +28,17 @@ run the Docker stack below. Demo state persists across restarts and is seeded on
 For a fresh demo, stop the server and set `DATABASE_URL=sqlite:///./fresh-demo.db` in `.env`.
 The seed service date is tomorrow relative to the machine's date when first initialized.
 
+## Submission and reviewer guide
+
+Start with [the submission index](docs/submission.md) for the requirement-to-evidence mapping,
+two shared LangSmith traces, live PostgreSQL/MongoDB evidence and the remaining video step.
+
+The dashboard includes the calling prompt, Hindi/English scenarios, structured decision details,
+technician schedule with CSV export, a human review dialog, waiting-list eligibility and a
+searchable activity log. Transcripts, decisions and human notes survive reloads. The latest saved
+agent decision is restored when the page opens. Audit delivery state is visible, with a retry
+button when MongoDB is configured. Use browser zoom at 100% for the demo.
+
 ## PostgreSQL + MongoDB
 
 ```sh
@@ -60,7 +71,14 @@ delivery uses an idempotent `_id` upsert. If MongoDB is down, the booking succee
 outbox stays pending. `POST /api/audit/retry` retries it. This is eventual consistency;
 MongoDB is never the source of truth for capacity. A reference audit document generated from
 an actual local SQL outbox is in [docs/evidence/audit-document.json](docs/evidence/audit-document.json).
-It is **not** presented as proof of a live MongoDB write.
+It is **not** presented as proof of a live MongoDB write. Actual database evidence is captured
+separately in [live-databases.json](docs/evidence/live-databases.json), including PostgreSQL
+schema inspection, tomorrow's schedule query and a saved MongoDB Atlas human-handoff document.
+To recapture it against your configured services after running a handoff scenario:
+
+```sh
+python scripts/capture_evidence.py
+```
 
 ## Agent flow
 
@@ -178,8 +196,8 @@ data/               # Ten bilingual training examples
   webhooks, tables and failure handling. These external integrations are design-only.
 - [Three-minute demo guide](docs/demo-guide.md): recording sequence and review talking points.
 - [Architecture decisions](docs/architecture.md): tradeoffs and production follow-up.
-- Required external deliverables still need the user's environment: two shared LangSmith
-  traces and a recorded demo video. They are not claimed as completed artifacts.
+- Two actual shared LangSmith traces are linked in [the submission index](docs/submission.md).
+  The three-minute demo video still needs to be recorded and attached before submission.
 
 This is a production-structured assignment implementation, not a deployed production service.
 For the two-day scope, it deliberately avoids telephony, speech recognition, autonomous outbound

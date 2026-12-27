@@ -1,0 +1,373 @@
+{
+  "captured_at": "2026-12-27T01:55:54.083788+00:00",
+  "data": "Mock customers only; captured from running database services.",
+  "postgres_version": "PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "mongo_version": "8.0.40-patch-1d3ae863dea",
+  "mongo_deployment": "Atlas",
+  "schema": {
+    "audit_outbox": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "document",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "delivered",
+          "type": "BOOLEAN",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    },
+    "customers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "do_not_call",
+          "type": "BOOLEAN",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    },
+    "visits": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "service_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "appliance",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "details",
+          "type": "JSON",
+          "nullable": true
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    },
+    "schedule": {
+      "columns": [
+        {
+          "name": "visit_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "technician_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "service_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "slot",
+          "type": "VARCHAR",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "technician_id",
+            "service_date",
+            "slot"
+          ],
+          "name": "uq_technician_slot",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ]
+    },
+    "technicians": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "skills",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    },
+    "waiting_list": {
+      "columns": [
+        {
+          "name": "visit_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "position",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "available_slots",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "preconsented",
+          "type": "BOOLEAN",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    },
+    "call_responses": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "visit_id",
+          "type": "VARCHAR",
+          "nullable": false
+        },
+        {
+          "name": "request",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "outcome",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "unique_constraints": []
+    }
+  },
+  "schedule_query": "-- Tomorrow's schedule by technician, using PostgreSQL's configured timezone.\n-- All seed times are local service times (Asia/Kolkata for this scenario).\nSELECT t.name AS technician, s.service_date, s.slot,\n       c.name AS customer, v.appliance, v.status, v.reason\nFROM schedule s\nJOIN technicians t ON t.id = s.technician_id\nJOIN visits v ON v.id = s.visit_id\nJOIN customers c ON c.id = v.customer_id\nWHERE s.service_date = CURRENT_DATE + 1\nORDER BY t.name, s.slot",
+  "schedule_results": [
+    {
+      "technician": "Anil",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "customer": "Asha",
+      "appliance": "refrigerator",
+      "status": "confirmed",
+      "reason": "Anil has the skill and an available 09:00-11:00 slot."
+    },
+    {
+      "technician": "Anil",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "customer": "Kabir",
+      "appliance": "refrigerator",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Anil",
+      "service_date": "2026-12-28",
+      "slot": "14:00-16:00",
+      "customer": "Neha",
+      "appliance": "refrigerator",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Anil",
+      "service_date": "2026-12-28",
+      "slot": "16:00-18:00",
+      "customer": "Sana",
+      "appliance": "refrigerator",
+      "status": "human_review",
+      "reason": "Urgent appliance safety concern."
+    },
+    {
+      "technician": "Fatima",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "customer": "Ravi",
+      "appliance": "washing_machine",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Fatima",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "customer": "Priya",
+      "appliance": "washing_machine",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Fatima",
+      "service_date": "2026-12-28",
+      "slot": "14:00-16:00",
+      "customer": "Isha",
+      "appliance": "washing_machine",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Karthik",
+      "service_date": "2026-12-28",
+      "slot": "09:00-11:00",
+      "customer": "Meera",
+      "appliance": "ac",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Karthik",
+      "service_date": "2026-12-28",
+      "slot": "11:00-13:00",
+      "customer": "Arjun",
+      "appliance": "ac",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    },
+    {
+      "technician": "Karthik",
+      "service_date": "2026-12-28",
+      "slot": "14:00-16:00",
+      "customer": "Vikram",
+      "appliance": "ac",
+      "status": "booked",
+      "reason": "Original reservation awaiting confirmation."
+    }
+  ],
+  "mongo_query": {
+    "human_handoff": true
+  },
+  "mongo_results": [
+    {
+      "_id": "atlas-urgent-handoff",
+      "visit_id": "V010",
+      "timestamp": "2026-12-27T01:55:50.187125+00:00",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "There is a burning smell from the appliance",
+          "key": "1",
+          "question": ""
+        },
+        {
+          "role": "agent",
+          "text": "Stop using the appliance. This needs urgent human review."
+        }
+      ],
+      "extracted_json": null,
+      "decision": {
+        "visit_id": "V010",
+        "event_id": "atlas-urgent-handoff",
+        "status": "human_review",
+        "reason": "Urgent appliance safety concern.",
+        "message": "Stop using the appliance. This needs urgent human review.",
+        "details": null,
+        "faq": null,
+        "route": [
+          "calling",
+          "human_handoff"
+        ]
+      },
+      "human_handoff": true
+    }
+  ],
+  "saved_document": {
+    "_id": "atlas-urgent-handoff",
+    "visit_id": "V010",
+    "timestamp": "2026-12-27T01:55:50.187125+00:00",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "There is a burning smell from the appliance",
+        "key": "1",
+        "question": ""
+      },
+      {
+        "role": "agent",
+        "text": "Stop using the appliance. This needs urgent human review."
+      }
+    ],
+    "extracted_json": null,
+    "decision": {
+      "visit_id": "V010",
+      "event_id": "atlas-urgent-handoff",
+      "status": "human_review",
+      "reason": "Urgent appliance safety concern.",
+      "message": "Stop using the appliance. This needs urgent human review.",
+      "details": null,
+      "faq": null,
+      "route": [
+        "calling",
+        "human_handoff"
+      ]
+    },
+    "human_handoff": true
+  }
+}

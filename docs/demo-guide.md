@@ -27,6 +27,13 @@ change capacity, so run the sequence above or reseed into a new database before 
 - Record and attach a three-minute video. No video has been fabricated by the code generator.
 - Add your actual video URL and shared trace URLs to the submission message.
 
+The current shared traces and captured database evidence are linked in
+[the submission index](submission.md). The video is the remaining external deliverable.
+Set browser zoom to 100% before recording. The activity log shows real saved transcripts,
+structured JSON, reasons and delivery state; expand a row rather than showing an empty panel.
+Use the waiting-list section to show who is promoted after cancellation, and download the
+schedule CSV if the reviewer wants to inspect the final plan.
+
 ## Be ready to explain in the 20-minute review
 
 Why the model only extracts fields; why the reservation stays held on uncertainty; the
