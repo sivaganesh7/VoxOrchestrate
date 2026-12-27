@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Slot(StrEnum):
@@ -32,6 +32,14 @@ class CallRequest(BaseModel):
 class ReviewRequest(BaseModel):
     action: Literal["cancel", "keep_pending"]
     note: str = Field(min_length=5, max_length=1000)
+
+    @field_validator("note")
+    @classmethod
+    def meaningful_note(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 5:
+            raise ValueError("Record a review note of at least five non-padding characters.")
+        return value
 
 
 class Outcome(BaseModel):

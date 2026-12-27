@@ -1,10 +1,12 @@
+import csv
+import io
 import logging
 import secrets
 from contextlib import asynccontextmanager
 from importlib.resources import files
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
@@ -62,6 +64,47 @@ def create_app(settings: Settings | None = None, database: Database | None = Non
     @app.get("/api/snapshot", dependencies=[Depends(authenticate)])
     def snapshot():
         return db.snapshot()
+
+    @app.get("/api/schedule.csv", dependencies=[Depends(authenticate)])
+    def export_schedule():
+        snapshot = db.snapshot()
+        people = {person["id"]: person for person in snapshot["customers"]}
+        visit_map = {visit["id"]: visit for visit in snapshot["visits"]}
+        techs = {tech["id"]: tech for tech in snapshot["technicians"]}
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        writer.writerow(
+            ["Service date", "Slot", "Technician", "Visit", "Customer", "Appliance", "Status"]
+        )
+        for booking in sorted(
+            snapshot["schedule"],
+            key=lambda row: (row["service_date"], row["slot"], row["technician_id"]),
+        ):
+            visit = visit_map[booking["visit_id"]]
+            values = [
+                booking["service_date"],
+                booking["slot"],
+                techs[booking["technician_id"]]["name"],
+                visit["id"],
+                people[visit["customer_id"]]["name"],
+                visit["appliance"],
+                visit["status"],
+            ]
+            # Spreadsheet applications must treat customer-controlled values as text.
+            writer.writerow(
+                [
+                    "'" + str(value)
+                    if str(value).lstrip().startswith(("=", "+", "-", "@"))
+                    or str(value).startswith(("\t", "\r", "\n"))
+                    else value
+                    for value in values
+                ]
+            )
+        return Response(
+            output.getvalue(),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="vox-schedule.csv"'},
+        )
 
     @app.post("/api/calls", dependencies=[Depends(authenticate)])
     def call(request: CallRequest):

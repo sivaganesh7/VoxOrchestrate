@@ -191,6 +191,11 @@ class Database:
             result["audit_pending"] = len(
                 conn.execute(select(outbox.c.id).where(outbox.c.delivered.is_(False))).all()
             )
+            result["activity"] = sorted(
+                [dict(row) for row in conn.execute(select(outbox)).mappings()],
+                key=lambda row: (row["document"].get("timestamp", ""), row["id"]),
+                reverse=True,
+            )
             return result
 
     def flush_audit(self, mongo_url: str):
